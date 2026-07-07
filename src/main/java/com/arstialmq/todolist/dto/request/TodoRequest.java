@@ -1,14 +1,25 @@
 package com.arstialmq.todolist.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public class TodoRequestDTO {
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class TodoRequest {
+    @Size(min = 1, max = 100)
+    String title;
 
-    private UUID owner;
-    private String tittle;
-    private String description;
+    @Size(max = 255)
+    String description;
 
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    Boolean completed;
+
 }

@@ -1,32 +1,35 @@
 package com.arstialmq.todolist.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-public class ToDoList {
+@EntityListeners(AuditingEntityListener.class)
+public class ToDo {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
-    @Size(min = 3, max = 50)
-    private String tittle;
+    private UUID owner;
 
-    @Size(max = 255)
+    private String title;
+
     private String description;
 
-    @Embedded
-    private Time time;
+    private Boolean completed;
 
-    public ToDoList(Long id, String tittle, String description, String createAt, String updateAt) {
-        this.id = id;
-        this.tittle = tittle;
-        this.description = description;
-    }
+    @CreatedDate
+    private LocalDateTime createdAt;
 
-    public ToDoList() {
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+
+    public ToDo() {
     }
 
     public Long getId() {
@@ -37,12 +40,12 @@ public class ToDoList {
         this.id = id;
     }
 
-    public String getTittle() {
-        return tittle;
+    public String getTitle() {
+        return title;
     }
 
-    public void setTittle(String tittle) {
-        this.tittle = tittle;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getDescription() {
@@ -53,4 +56,35 @@ public class ToDoList {
         this.description = description;
     }
 
+    public UUID getOwner() {
+        return owner;
+    }
+
+    public void setOwner(UUID owner) {
+        this.owner = owner;
+    }
+
+    public Boolean getCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(Boolean completed) {
+        this.completed = completed;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 }
